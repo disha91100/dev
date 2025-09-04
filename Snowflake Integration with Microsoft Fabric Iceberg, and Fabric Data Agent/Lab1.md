@@ -8,8 +8,6 @@ In this lab, you will complete the following tasks:
 
 - Task 1: Overview of Fabric Capacity 
 - Task 2: Create Fabric Workspace 
-
-
 - Task 3: Create Fabric Lakehouse  
 - Task 4: Create Fabric Sample Database 
 
@@ -90,3 +88,8 @@ After our lakehouse has been created the overview page of the lakehouse will be 
 1. Ensure that both files **products.csv** and **productcategory.csv** are available as delta tables in your lakehouse. Your lakehouse should look like this:
 
     ![](media/image_task10_step07up2.png)
+    
+## Review
+In this lab you have completed the following:
+
+### You have successfully completed the exercise. Click Next >> to continue.
