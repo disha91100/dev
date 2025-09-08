@@ -15,8 +15,6 @@ In this lab, you will complete the following tasks:
 
 In this task, you will confirm that your account has access to Microsoft Fabric capacity. You will also learn how workspaces attach to capacity.
 
-#### Sign in to Microsoft Fabric
-
 1. Open [https://app.fabric.microsoft.com](https://app.fabric.microsoft.com) in your browser.  
 2. Enter your **work or school email ID** and select **Submit**.  
 3. Enter your **password**, then select **Sign in**.  
@@ -28,9 +26,6 @@ In this task, you will confirm that your account has access to Microsoft Fabric 
    - **Business Phone Number**: Provide a valid number.  
    - Select **Get started**.  
 7. In the **confirmation details** page, select **Get started** again to complete setup.
-
-#### Check Fabric Availability
-
 1. Once signed in, locate your **profile avatar** in the top-right corner.  
 2. Select the avatar to view account options.  
 3. Check if a **Fabric trial** option appears:  
@@ -40,9 +35,9 @@ In this task, you will confirm that your account has access to Microsoft Fabric 
 
 ### Task 2: Create Fabric Workspace
 
-In this task, you will create a workspace.
-1. Now let’s create a workspace with Fabric license. Select **Workspaces (1)** from the navigation bar on the left.
+**workspace** in Microsoft Fabric is a container where you create and manage items such as Lakehouses, Warehouses, Dataflows, and Notebooks. Every workspace must be attached to a capacity (trial or dedicated). In this task, you will create a new workspace that will host all lab artifacts.
 
+1. In the Fabric portal, select **Workspaces (1)** from the left navigation bar.
 1. Select  **+ New workspace (2)**.
 
     ![](Lab1/guide-23up2.png)
@@ -55,9 +50,10 @@ In this task, you will create a workspace.
 
 1. If you would like, you can enter a **Description** for the workspace. This is an optional field.
 
-1. Click on **Advanced (2)** to expand the section.
+1. Expand the **Advanced (2)** section.  
 
-1. Under **License mode**, ensure that **Trial (1)** is selected (it should be the default option), then click **Apply (2)** to create a new workspace.
+1. Under **License mode**, verify that **Trial (1)** is selected (this is the default option for new users).  
+1. Select **Apply (2)** to create the workspace.  
 
     ![](Lab1/guide-25up2.png)
 
