@@ -12,10 +12,35 @@ In this lab, you will complete the following tasks:
 - Task 4: Create Fabric Sample Database 
 
 ### Task 1: Overview of Fabric Capacity 
+
+In this task, you will confirm that your account has access to Microsoft Fabric capacity. You will also learn how workspaces attach to capacity.
+
+#### Sign in to Microsoft Fabric
+
+1. Open [https://app.fabric.microsoft.com](https://app.fabric.microsoft.com) in your browser.  
+2. Enter your **work or school email ID** and select **Submit**.  
+3. Enter your **password**, then select **Sign in**.  
+4. If prompted, choose **Yes** to stay signed in.  
+5. Complete any required **multi-factor verification** process.  
+6. Complete the account setup form:  
+   - **Country or region**: Select *United States* (or your actual region).  
+   - **Job Title**: Enter *Developer*.  
+   - **Business Phone Number**: Provide a valid number.  
+   - Select **Get started**.  
+7. In the **confirmation details** page, select **Get started** again to complete setup.
+
+#### Check Fabric Availability
+
+1. Once signed in, locate your **profile avatar** in the top-right corner.  
+2. Select the avatar to view account options.  
+3. Check if a **Fabric trial** option appears:  
+   - If you see **Start trial**, select it to enable Fabric for your tenant.  
+   - If you already have Fabric enabled, the trial status will be visible.  
+
+
 ### Task 2: Create Fabric Workspace
 
-In this task, you will create a workspace to begin working with Real-Time Intelligence.
-
+In this task, you will create a workspace.
 1. Now let’s create a workspace with Fabric license. Select **Workspaces (1)** from the navigation bar on the left.
 
 1. Select  **+ New workspace (2)**.
@@ -24,15 +49,13 @@ In this task, you will create a workspace to begin working with Real-Time Intell
 
 1. The **Create a workspace** dialog opens on the right side of the browser.
 
-1. In the **Name** field enter **RTI_<inject key="DeploymentID" enableCopy="false"></inject>** **(1)**. 
+1. In the **Name** field enter **Snowflake_Fabric_<inject key="DeploymentID" enableCopy="false"></inject>** **(1)**. 
 
    >**Note**: The user ID will be unique for each user, and the workspace name must also be unique. Ensure that a green check mark with **"This name is available"** appears below the Name field.
 
 1. If you would like, you can enter a **Description** for the workspace. This is an optional field.
 
 1. Click on **Advanced (2)** to expand the section.
-
-    ![](Lab1/guide-20up2.png)
 
 1. Under **License mode**, ensure that **Trial (1)** is selected (it should be the default option), then click **Apply (2)** to create a new workspace.
 
@@ -43,17 +66,15 @@ In this task, you will create a workspace to begin working with Real-Time Intell
 ### Task 3: Create Fabric Lakehouse  
 In this task, you will set up the Lakehouse that will contain additional information for our use case and in which you will also make the data from the KQL Database accessible through the lakehouse.
 
-1. To create a **Lakehouse**, first return to your assigned workspace **RTI_<inject key="DeploymentID" enableCopy="false"></inject>** by clicking on its icon in the left toolbar.
+1. To create a **Lakehouse**, first return to your assigned workspace **Snowflake_Fabric_<inject key="DeploymentID" enableCopy="false"></inject>** by clicking on its icon in the left toolbar.
 
 1. Click on the button **+ New Item (1)** in the toolbar and in the pop-in window click on the tile **Lakehouse (2)**.
 
-    ![](media/guide-30up2.png)
-
-1. In the dialog **New lakehouse** enter `WebSalesData_LH` **(1)** as name for the new lakehouse. Ensure that the checkbox **Lakehouse schemas (Public Preview)** is not checked. Then click on the button **Create (2)**
-
-    ![](media/image_task09_step04up1.png)
 
 
+1. In the dialog **New lakehouse** enter Lakehouse_.<inject key="DeploymentID" enableCopy="false"></inject> **(1)** as name for the new lakehouse. Ensure that the checkbox **Lakehouse schemas (Public Preview)** is not checked. Then click on the button **Create (2)**
+
+    
 ### Task 4: Create Fabric Sample Database 
 
 After our lakehouse has been created the overview page of the lakehouse will be displayed. Next task we have to accomplish is to load static data into our new lakehouse. To do so please execute the following steps.
