@@ -15,6 +15,7 @@ In this lab, you will complete the following tasks:
 
 In this task, you will confirm that your account has access to Microsoft Fabric capacity. You will also learn how workspaces attach to capacity.
 
+
 1. Open [https://app.fabric.microsoft.com](https://app.fabric.microsoft.com) in your browser.  
 2. Enter your **work or school email ID** and select **Submit**.  
 3. Enter your **password**, then select **Sign in**.  

@@ -11,47 +11,217 @@ In this lab, you will be able to complete the following tasks:
 - Task 3: Create an Iceberg Table in OneLake
 
 ### Task 1: Introduction to Iceberg and external DB approach  
-Apache Iceberg is an open table format for huge analytical datasets that enables high performance analytics on open data formats with ACID compliance. Snowflake and Azure both support Iceberg format that enables customers to drastically improve data interoperability, speed of implmentation, and peformance for integrated data lakes.
+## Task 1: Introduction to Iceberg and External DB Approach  
 
-This guide will take you through the steps of converting public data to Iceberg stored within Fabric OneLake storage. Microsoft Fabric is a unified analytics platform that integrates various data services like data engineering, data science, real-time analytics, and business intelligence into a single environment. It allows users to work across the entire analytics lifecycle, from data ingestion and transformation to advanced analytics and reporting. Fabric brings together key technologies like Power BI, Azure Synapse, and Data Factory under one umbrella for seamless data collaboration and processing. Its low-code/no-code tools, along with cloud-scale capabilities, make it accessible for both technical and non-technical users to build, analyze, and share insights. In this quickstart you will be creating a table using the Iceberg table format in OneLake, which can then be queried from both Snowflake and Fabric services.
+### Overview  
+Apache Iceberg is an open table format that supports ACID transactions and high-performance analytics on large datasets. Both Microsoft Fabric and Snowflake support Iceberg, enabling interoperability and shared queries.  
+In this task, you will:  
+- Create a Snowflake trial account  
+- Prepare to store an Iceberg table in Fabric OneLake  
+- Enable querying from both Snowflake and Fabric services  
 
-#### Prerequisites
-familiarity with Snowflake and a Snowflake account
-familiarity with Microsoft Fabric and a Fabric workspace
-familiarity with Apache Iceberg
-#### What You Will Learn
-creating an external volumne
-using sample data through Snowflake data sharing
-creating and populating an Iceberg table managed on OneLake
-querying Iceberg from Snowflake and Fabric services
-#### What You Will Build
-You will create an external volume and table using publicly shared sample data. The table will be in the Apache Iceberg table format, deployed in Azure on OneLake. With a Fabric shortcut you will be able to use the data for power BI reports, or other Fabric workloads.
-#### What You will Need
-- Creating a trial Snowflake Account
-1. In your machine open a new browser.
-1. Sign up to link https://signup.snowflake.com/?utm_cta=quickstarts_&_fsi=O3Ea2HmA
-1. Give the following details. 
-    - First Name:
-    - Last Name : 
-    - Work email : 
-    - Why are you signing up:
+1. Open a browser and go to [Snowflake Sign Up](https://signup.snowflake.com/?utm_cta=quickstarts_&_fsi=O3Ea2HmA).  
+2. Enter your details:  
+   - **First Name**  
+   - **Last Name**  
+   - **Work Email**  
+   - **Reason for signup**  
+3. Select **Continue**, then provide:  
+   - **Company Name**  
+   - **Job Title**  
+4. Accept the terms and select **Get Started**.  
+1. Open your email inbox (e.g., Outlook).  
+2. Find the **Snowflake activation email** and select **Click to Activate**.  
+3. Set up your credentials:  
+   - **Username**  
+   - **Password** (confirm)  
+4. Select **Skip for now** when asked about additional setup.  
 
-1. Then Click continue
-    - Company Name:
-    - Job Title:
-1. Check the read and agree terms.
-1. Then Click Get Started.
+> **Note:** Ensure your **Fabric capacity region** matches your **Snowflake account region**. Both Fabric and Snowflake must have public internet access (not restricted to virtual networks).  
 
-Fabric Capacity Important: Must be in same region as your Snowflake Account
-For the sake of the lab it is best if both platforms have access to the public internet and are not in a virtual network.
+## Task 2: Prepare Sample Data  
 
-### Task 2: Prepare sample data  
-In this task we will create database and warehouse in snowflake environment. And then we will create a database for the sample data from a public share in Data Cloud.
+### Overview  
+In this task, you will set up a Snowflake environment for working with Iceberg. You will:  
+- Create a warehouse and database for Iceberg tables  
+- Create a schema to organize objects  
+- Access sample data from Snowflake’s public data share  
 
+1. In the Snowflake console, select **Projects → Workspaces**.  
+2. From the dropdown, select **My Workspace**.  
+3. Click **New**, name it `Sample Workspace`, and confirm.  
+4. Select **Add New → SQL Worksheet**.  
+5. Rename the worksheet to `Sample_data.sql` and press **Enter**.  
 
+1. Paste the following SQL into the worksheet editor and run it:  
 
+```sql
+-- Use account admin role
+USE ROLE accountadmin;
+
+-- Create warehouse for Iceberg workloads
+CREATE OR REPLACE WAREHOUSE HOL_WH 
+WITH WAREHOUSE_SIZE = 'X-SMALL';
+
+-- Create database and schema for Iceberg
+CREATE DATABASE SnowflakeQS;
+USE DATABASE SnowflakeQS;
+
+CREATE SCHEMA IcebergTest;
+USE SCHEMA IcebergTest;
+
+-- Create database for sample data from public share
+CREATE DATABASE SNOWFLAKE_SAMPLE_DATA 
+FROM SHARE SFC_SAMPLES.SAMPLE_DATA;
+
+-- Grant PUBLIC role access to the shared sample data
+GRANT IMPORTED PRIVILEGES ON DATABASE SNOWFLAKE_SAMPLE_DATA 
+TO ROLE PUBLIC;
+
+-- Query sample data
+SELECT * 
+FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.customer;
+```
 
 ### Task 3: Create an Iceberg Table in OneLake 
+
+You will need your OneLake Base URL. To find this in Fabric UI:
+
+Go into your Fabric Workspace.
+Create a New Item.
+Select Lakehouse and name it "snowflakeQS".
+In the Explorer, click the elipses next to Files and then Properties.
+In the Properties Menu, copy the URL.
+Note: You will replace the https:// from the URL with azure:// in the SQL below.
+Next you will need your Azure Tenant ID. To find this in Fabric UI:
+
+In the upper right click on the ? for help & support.
+At the bottom click About Fabric (note: this might say About Data Engineering or similar depending on your workspace).
+Copy the Tenant URL. The Tenant ID is the UUID that follows ctid=
+navigate to snowflake Tab
+Navigate to your self created workspace and name
+Copy this query into Snowflake and fill in the parameters with the collected information.
+
+
+CREATE OR REPLACE EXTERNAL VOLUME FabricExVol
+  STORAGE_LOCATIONS =
+    (
+      (
+        NAME = 'FabricExVol'
+        STORAGE_PROVIDER = 'AZURE'
+        STORAGE_BASE_URL = 'azure://onelake.dfs.fabric.microsoft.com/<FabricWorkspaceName>>/<FabricLakehouseName>.Lakehouse/Files/'
+        AZURE_TENANT_ID = '<Tenant ID>'
+      )
+    );
+
+Enabling Permissions
+Now you need to enable Snowflake permission to access your Fabric workspace.
+
+First run the following in Snowflake:
+
+DESC EXTERNAL VOLUME FabricExVol;
+In the output for property_value of the storage location, in the json you will see a AZURE_MULTI_TENANT_APP_NAME. This value is the Service Principal that Snowflake uses to connect to Azure. Copy this value. You can remove the underscore and numbers at the end.
+
+In Fabric, grant the service principal access to your Fabric lakehouse.
+
+From the Fabric settings icon
+in tenant setting, Scroll down to Developer settings, 
+
+Select under Service Principals can use Fabric APIs, enable this setting.
+Uncheck the box and click enable
+Now open your workspace, click Manage access, then click Add people or groups.
+Search for the service principal from the previous step.
+Add the service principal as a Contributor.
+
+Back in Snowflake, run the following to create the Iceberg table and insert data from the sample dataset.
+
+
+--Create the Iceberg table in OneLake
+
+
+ CREATE OR REPLACE ICEBERG TABLE snowflakeQS.ICEBERGTEST.dim_customer (
+        C_CUSTKEY STRING,
+        C_NAME STRING,
+        C_ADDRESS STRING,
+        C_NATIONKEY STRING,
+        C_PHONE STRING,
+        C_ACCTBAL STRING,
+        C_MKTSEGMENT STRING,
+        C_COMMENT STRING
+    )
+    EXTERNAL_VOLUME = 'FabricExVol'
+    CATALOG = snowflake
+    BASE_LOCATION = 'dim_customer';
+
+--Insert sample data
+INSERT INTO SnowflakeQS.ICEBERGTEST.dim_customer
+    SELECT top 500 * FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.customer;
+
+--Query the Iceberg table from Snowflake
+Select * from SnowflakeQS.ICEBERGTEST.dim_customer
+
+## Task 3: Create Iceberg Table in OneLake  
+
+1. Go into your **Fabric Workspace**  
+2. Create a **New Item**  
+3. Select **Lakehouse** and name it `snowflakeQS`  
+4. In the Explorer, click the **ellipses** next to Files → Properties  
+5. Copy the **URL** from Properties and replace `https://` with `azure://` for use in SQL  
+6. In Fabric UI, click the **? (Help & Support)** → About Fabric  
+7. Copy the **Tenant URL** and extract the **Tenant ID** from `ctid=`  
+8. Navigate to the **Snowflake tab**  
+9. Navigate to your self-created **workspace**  
+10. Open **SQL worksheet** and paste the following query, replacing placeholders:  
+
+```sql
+CREATE OR REPLACE EXTERNAL VOLUME FabricExVol
+  STORAGE_LOCATIONS =
+    (
+      (
+        NAME = 'FabricExVol'
+        STORAGE_PROVIDER = 'AZURE'
+        STORAGE_BASE_URL = 'azure://onelake.dfs.fabric.microsoft.com/<FabricWorkspaceName>/<FabricLakehouseName>.Lakehouse/Files/'
+        AZURE_TENANT_ID = '<Tenant ID>'
+      )
+    );
+```
+1. Run DESC EXTERNAL VOLUME FabricExVol; in Snowflake and copy AZURE_MULTI_TENANT_APP_NAME
+
+1. In Fabric, go to Settings → Tenant settings → Developer settings
+
+1. Enable Service principals can use Fabric APIs
+
+1. Open your workspace → Manage access → Add people or groups
+
+1. Add the Service Principal as Contributor
+
+1. In Snowflake, create the Iceberg table:
+```sql
+CREATE OR REPLACE ICEBERG TABLE snowflakeQS.ICEBERGTEST.dim_customer (
+        C_CUSTKEY STRING,
+        C_NAME STRING,
+        C_ADDRESS STRING,
+        C_NATIONKEY STRING,
+        C_PHONE STRING,
+        C_ACCTBAL STRING,
+        C_MKTSEGMENT STRING,
+        C_COMMENT STRING
+    )
+    EXTERNAL_VOLUME = 'FabricExVol'
+    CATALOG = snowflake
+    BASE_LOCATION = 'dim_customer';
+```
+1. Insert sample data:
+```sql
+INSERT INTO SnowflakeQS.ICEBERGTEST.dim_customer
+    SELECT TOP 500 * 
+    FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.customer;
+```
+1. Query the Iceberg table from Snowflake:
+
+SELECT * FROM SnowflakeQS.ICEBERGTEST.dim_customer;
+
+
 
 ## Review
 In this lab you have completed the following:
